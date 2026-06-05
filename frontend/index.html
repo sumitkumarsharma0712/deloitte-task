@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daikibo Industrials | Telemetry & Health Dashboard</title>
+  <meta name="description" content="Private intranet dashboard for real-time telemetry monitoring of Daikibo industrial machinery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div id="app-container">
+
+    <!-- 1. LOGIN VIEW -->
+    <main id="login-view" class="view-panel active">
+      <div class="glass-card login-card animate-fade-in">
+        <div class="login-header">
+          <div class="logo-area">
+            <svg class="logo-icon" viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="2.5" fill="none">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span class="logo-text">DAIKIBO</span>
+          </div>
+          <h1>Intranet Authentication</h1>
+          <p class="subtitle">Secure Sign-On synchronized with Active Directory</p>
+        </div>
+
+        <form id="login-form">
+          <div class="alert alert-error hidden" id="login-error" role="alert"></div>
+          
+          <div class="input-group">
+            <label for="login-email">Corporate Email</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="login-email" placeholder="e.g. employee@daikibo.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="login-password" placeholder="Enter corporate password" required autocomplete="current-password">
+            </div>
+          </div>
+
+          <div class="login-options">
+            <label class="checkbox-container">
+              <input type="checkbox" id="remember-me">
+              <span class="checkmark"></span>
+              Remember corporate ID
+            </label>
+            <button type="button" id="go-to-forgot" class="text-btn">Forgot Login?</button>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="primary-btn">
+            <span>Authenticate Securely</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="view-switch-text">
+          <span>New Employee?</span>
+          <button type="button" id="go-to-signup" class="text-btn">Create Corporate Account</button>
+        </div>
+
+        <div class="login-footer">
+          <div class="badge intranet-badge">
+            <span class="pulse-indicator-green"></span>
+            <span>INTRANET SECURE ROUTE</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. SIGNUP VIEW -->
+    <main id="signup-view" class="view-panel">
+      <div class="glass-card login-card animate-fade-in">
+        <div class="login-header">
+          <div class="logo-area">
+            <svg class="logo-icon" viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="2.5" fill="none">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span class="logo-text">DAIKIBO</span>
+          </div>
+          <h1>Create Intranet Account</h1>
+          <p class="subtitle">Enroll a new record in the Active Directory registries</p>
+        </div>
+
+        <form id="signup-form">
+          <div class="alert alert-error hidden" id="signup-error" role="alert"></div>
+          <div class="alert alert-success hidden" id="signup-success" role="alert"></div>
+
+          <div class="input-group">
+            <label for="signup-name">Full Name</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="signup-name" placeholder="First Last" required>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label for="signup-email">Corporate Email</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="signup-email" placeholder="e.g. employee@daikibo.com" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="signup-role">Operational Role</label>
+            <div class="input-wrapper select-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <select id="signup-role" required>
+                <option value="" disabled selected>Select system role</option>
+                <option value="System Admin">System Admin</option>
+                <option value="Plant Supervisor">Plant Supervisor</option>
+                <option value="Field Engineer">Field Engineer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="signup-password">Security Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="signup-password" placeholder="Min. 8 characters" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="signup-confirm">Confirm Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="signup-confirm" placeholder="Re-type password" required>
+            </div>
+          </div>
+
+          <button type="submit" id="signup-submit-btn" class="primary-btn">
+            <span>Register Credentials</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="view-switch-text">
+          <span>Already registered?</span>
+          <button type="button" id="go-to-login" class="text-btn">Return to Sign In</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. FORGOT LOGIN VIEW -->
+    <main id="forgot-view" class="view-panel">
+      <div class="glass-card login-card animate-fade-in">
+        <div class="login-header">
+          <button type="button" id="forgot-back-btn" class="back-btn" aria-label="Go back to login">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back to Login</span>
+          </button>
+          <h1>Reset Credentials</h1>
+          <p class="subtitle">Verify your entry in the corporate Active Directory registry</p>
+        </div>
+
+        <form id="forgot-form">
+          <div class="alert alert-error hidden" id="forgot-error" role="alert"></div>
+          <div class="alert alert-success hidden" id="forgot-success" role="alert"></div>
+          
+          <div class="input-group">
+            <label for="forgot-email">Corporate Email Address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="forgot-email" placeholder="e.g. employee@daikibo.com" required>
+            </div>
+            <p class="field-help">We'll search the Active Directory records and send reset instructions via intranet mail.</p>
+          </div>
+
+          <button type="submit" id="forgot-submit-btn" class="primary-btn">
+            <span>Lookup Registry</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- 4. DASHBOARD VIEW -->
+    <main id="dashboard-view" class="view-panel">
+      <!-- Navbar -->
+      <header class="navbar">
+        <div class="navbar-left">
+          <div class="logo-area">
+            <svg class="logo-icon" viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2.5" fill="none">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span class="logo-text">DAIKIBO</span>
+            <span class="env-badge">INTRANET</span>
+          </div>
+        </div>
+
+        <div class="navbar-center">
+          <div class="system-time">
+            <span class="time-label">Sync Time:</span>
+            <span id="sync-clock">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="navbar-right">
+          <button type="button" id="settings-btn" class="icon-btn" title="Alert Threshold Settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+          
+          <div class="user-profile">
+            <div class="user-avatar" id="user-avatar-initials">U</div>
+            <div class="user-details">
+              <span class="user-name" id="user-name-display">Active User</span>
+              <span class="user-role" id="user-role-display">Role</span>
+            </div>
+          </div>
+          <button type="button" id="logout-btn" class="logout-btn" title="Log Out">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Disconnect</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content Area -->
+      <section class="dashboard-content">
+        <!-- Overview Banner & Global Stats -->
+        <div class="overview-section">
+          <div class="overview-header">
+            <div>
+              <h1>Telemetry & Machine Health</h1>
+              <p class="subtitle">Global Operations Control Console (36 Monitored Devices)</p>
+            </div>
+            <div class="status-summary-filters">
+              <div class="filter-chip active" data-filter="all">All (36)</div>
+              <div class="filter-chip status-operational" data-filter="Operational">Operational <span id="count-op">0</span></div>
+              <div class="filter-chip status-warning" data-filter="Warning">Warning <span id="count-warn">0</span></div>
+              <div class="filter-chip status-down" data-filter="Down">Down <span id="count-down">0</span></div>
+              <div class="filter-chip status-offline" data-filter="Offline">Offline <span id="count-off">0</span></div>
+            </div>
+          </div>
+
+          <!-- Quick Summary Meters -->
+          <div class="summary-cards-grid">
+            <div class="summary-card">
+              <div class="card-icon-area op-bg">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="#10B981" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="card-info">
+                <h3>Plant Efficiency</h3>
+                <p class="stat-value" id="stat-efficiency">94.2%</p>
+                <p class="stat-trend positive">↑ 1.4% from last hour</p>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="card-icon-area warn-bg">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="#F59E0B" stroke-width="2" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="card-info">
+                <h3>Active Warnings</h3>
+                <p class="stat-value text-warn" id="stat-warnings">0</p>
+                <p class="stat-trend neutral">Require diagnostics check</p>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="card-icon-area down-bg">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="#EF4444" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+              </div>
+              <div class="card-info">
+                <h3>Critical Failures</h3>
+                <p class="stat-value text-down" id="stat-failures">0</p>
+                <p class="stat-trend negative" id="stat-down-trend">0 pending dispatch</p>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="card-icon-area offline-bg">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="#9CA3AF" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              </div>
+              <div class="card-info">
+                <h3>Scheduled Maintenance</h3>
+                <p class="stat-value" id="stat-offline">0</p>
+                <p class="stat-trend neutral">Planned offline units</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Split Layout: Main Panels (Left) + Operations Feed (Right) -->
+        <div class="dashboard-split-layout">
+          
+          <!-- Left Main Area: Accordions list -->
+          <div class="dashboard-main-panel">
+            <div id="factories-container" class="factories-accordion-list">
+              <div class="loading-state">
+                <span class="loader"></span>
+                <p>Syncing Active Telemetry Channels...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Live scrolling activity logs feed -->
+          <aside class="dashboard-sidebar-panel">
+            <div class="glass-card sidebar-log-card">
+              <div class="sidebar-header">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="#3b82f6" stroke-width="2" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <h2>Intranet Operations Logs</h2>
+              </div>
+              
+              <div id="events-log-list" class="events-log-list">
+                <!-- scrolling events populate here -->
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- ==========================================
+     ADVANCED OVERLAYS (MODALS)
+     ========================================== -->
+
+  <!-- 1. ALERT THRESHOLDS SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-overlay hidden">
+    <div class="glass-card modal-card animate-fade-in">
+      <div class="modal-header">
+        <h3>Alert Threshold Configurations</h3>
+        <button type="button" class="close-modal-btn" id="close-settings-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="settings-form">
+          <div class="settings-grid">
+            
+            <!-- Temperature -->
+            <div class="settings-section-title">Temperature Control Alert Trigger Limits (°C)</div>
+            <div class="range-group">
+              <div class="range-label">
+                <span>Warning Trigger Limit</span>
+                <span id="label-temp-warn">82°C</span>
+              </div>
+              <input type="range" id="threshold-temp-warn" min="50" max="90" value="82">
+            </div>
+            <div class="range-group">
+              <div class="range-label">
+                <span>Critical Failure Trigger Limit</span>
+                <span id="label-temp-crit">95°C</span>
+              </div>
+              <input type="range" id="threshold-temp-crit" min="91" max="120" value="95">
+            </div>
+
+            <!-- Vibration -->
+            <div class="settings-section-title">Vibration Displacement Limits (mm/s)</div>
+            <div class="range-group">
+              <div class="range-label">
+                <span>Warning Trigger Limit</span>
+                <span id="label-vib-warn">4.2 mm/s</span>
+              </div>
+              <input type="range" id="threshold-vib-warn" min="2.0" max="5.0" step="0.1" value="4.2">
+            </div>
+            <div class="range-group">
+              <div class="range-label">
+                <span>Critical Failure Trigger Limit</span>
+                <span id="label-vib-crit">6.0 mm/s</span>
+              </div>
+              <input type="range" id="threshold-vib-crit" min="5.1" max="10.0" step="0.1" value="6.0">
+            </div>
+
+            <!-- Pressure -->
+            <div class="settings-section-title">System Fluid Pressure Limits (bar)</div>
+            <div class="range-group">
+              <div class="range-label">
+                <span>Warning Trigger Limit</span>
+                <span id="label-pres-warn">11.0 bar</span>
+              </div>
+              <input type="range" id="threshold-pres-warn" min="6.0" max="12.0" step="0.5" value="11.0">
+            </div>
+            <div class="range-group">
+              <div class="range-label">
+                <span>Critical Failure Trigger Limit</span>
+                <span id="label-pres-crit">13.0 bar</span>
+              </div>
+              <input type="range" id="threshold-pres-crit" min="12.5" max="18.0" step="0.5" value="13.0">
+            </div>
+
+          </div>
+          
+          <div class="modal-footer">
+            <button type="button" class="secondary-btn" id="cancel-settings-btn">Cancel</button>
+            <button type="submit" class="primary-btn">Save Configurations</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAINTENANCE DISPATCH ASSIGNMENT MODAL -->
+  <div id="dispatch-modal" class="modal-overlay hidden">
+    <div class="glass-card modal-card animate-fade-in">
+      <div class="modal-header">
+        <h3>Dispatch Field Engineering Crew</h3>
+        <button type="button" class="close-modal-btn" id="close-dispatch-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="dispatch-form">
+          <input type="hidden" id="dispatch-machine-id">
+          
+          <div class="dispatch-target-summary">
+            <span class="dispatch-target-label">Target Machinery:</span>
+            <span id="dispatch-machine-name" class="dispatch-target-val">Tokyo CNC Lathe (M1)</span>
+          </div>
+
+          <div class="input-group">
+            <label for="dispatch-technician">Assign Field Technician</label>
+            <div class="input-wrapper select-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <select id="dispatch-technician" required>
+                <option value="" disabled selected>Select available tech staff</option>
+                <option value="Yuki Tanaka">Yuki Tanaka (Senior Systems Tech)</option>
+                <option value="Pierre Dupont">Pierre Dupont (Electrical Specialist)</option>
+                <option value="John Doe">John Doe (Mechanical Specialist)</option>
+                <option value="Chen Wei">Chen Wei (Automation Engineer)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="dispatch-note">Diagnostic / Dispatch Instructions</label>
+            <textarea id="dispatch-note" placeholder="Write diagnostic findings or instructions for the dispatch crew..." rows="4" required></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="secondary-btn" id="cancel-dispatch-btn">Cancel Assignment</button>
+            <button type="submit" class="primary-btn dispatch-action-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="22 2 15 22 11 13 2 9 22 2"/><line x1="22" y1="2" x2="11" y2="13"/></svg>
+              <span>Dispatch Crew</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
